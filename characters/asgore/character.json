@@ -1,0 +1,77 @@
+{
+  "id": "asgore",
+  "name": "アズゴア",
+  "role": "重量級・炎型",
+  "hp": 7000,
+  "speed": 7.6,
+  "radius": 0.82,
+  "accentColor": "#ffac36",
+  "maxAmmo": 3,
+  "reloadTime": 1.3,
+  "basicCooldown": 0.42,
+  "dodgeCooldown": 2.8,
+  "sprite": {
+    "path": "characters/asgore/sprite.png",
+    "fallbackColor": "#ffac36",
+    "walkFrames": [
+      "characters/asgore/walk1.png",
+      "characters/asgore/walk2.png"
+    ],
+    "attackFrame": "characters/asgore/attack.png"
+  },
+  "basicAttack": {
+    "name": "トライデント",
+    "desc": "三叉の魔法弾を撃つ",
+    "kind": "spear",
+    "count": 3,
+    "spreadAngle": 0.16,
+    "speed": 19,
+    "damage": 310,
+    "ttl": 0.7,
+    "color": "#ffae43",
+    "pierce": false,
+    "decayOnHit": false,
+    "sfx": "spear"
+  },
+  "special": {
+    "name": "王の炎壁",
+    "desc": "前方に遮蔽物を作る",
+    "type": "wall",
+    "cooldown": 7,
+    "distance": 4,
+    "wallWidth": 5.6,
+    "wallDepth": 1.0,
+    "wallTtl": 4.5,
+    "color": "#ffac36",
+    "sfx": "fire"
+  },
+  "ultimate": {
+    "name": "王の炎",
+    "desc": "全方向に炎を広げる",
+    "pattern": "ring",
+    "kind": "fire",
+    "count": 16,
+    "spreadAngle": 0.15,
+    "speed": 17,
+    "damage": 370,
+    "ttl": 0.75,
+    "color": "#ff982a",
+    "pierce": false,
+    "soulApply": "orange",
+    "triggersBulletHell": true,
+    "sfx": "ult",
+    "decayOnHit": false
+  },
+  "passive": {
+    "name": "王の意志",
+    "desc": "低HP時に攻撃速度上昇",
+    "type": "low_hp_haste",
+    "value": 0.45
+  },
+  "act": {
+    "name": "語りかける",
+    "desc": "戦意を穏やかに下げる",
+    "cooldown": 4,
+    "resolveDamage": 33
+  }
+}

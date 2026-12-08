@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="pillowfort:mobile-ready">
+  <title>UNDERTALE: SOUL BRAWL | 非公式ファンゲーム</title>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
+  <style>
+
+    :root {
+      --bg-black: #050508;
+      --panel-bg: rgba(6, 6, 12, 0.92);
+      --border-white: #ffffff;
+      --accent-yellow: #ffe600;
+      --accent-cyan: #38e8ff;
+      --accent-red: #ff3040;
+      --accent-green: #2cff60;
+      --accent-purple: #d04cff;
+      --accent-orange: #ff9422;
+      --font-pixel: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-black);
+      color: #ffffff;
+      font-family: var(--font-pixel);
+      touch-action: none;
+      overscroll-behavior: none;
+    }
+
+    #game-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    /* Retro pixel-bordered panel */
+    .pixel-box {
+      background: var(--panel-bg);
+      border: 3px solid var(--border-white);
+      box-shadow: 0 0 0 3px #000000, 0 8px 24px rgba(0, 0, 0, 0.75);
+    }
+
+    .pixel-btn {
+      font-family: var(--font-pixel);
+      background: #080810;
+      color: #ffffff;
+      border: 3px solid #ffffff;
+      padding: 10px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: transform 0.08s, background 0.1s, color 0.1s, border-color 0.1s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    .pixel-btn:hover, .pixel-btn:focus-visible {
+      border-color: var(--accent-yellow);
+      color: var(--accent-yellow);
+      background: #141424;
+      outline: none;
+    }
+    .pixel-btn:active {
+      transform: scale(0.96);
+    }
+    .pixel-btn.primary {
+      border-color: var(--accent-yellow);
+      color: var(--accent-yellow);
+      background: #1a1504;
+      font-size: 18px;
+      padding: 12px 28px;
+    }
+    .pixel-btn.primary:hover {
+      background: var(--accent-yellow);
+      color: #000000;
+    }
+    .pixel-btn.selected {
+      border-color: var(--accent-yellow);
+      color: var(--accent-yellow);
+      background: #1b1808;
+    }
+    .pixel-btn.small {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-width: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Overlay root */
+    #ui-root {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Title & Character Select Screen */
+    #title-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(10px, 2vh, 22px) clamp(12px, 2vw, 24px);
+      background: radial-gradient(circle at 50% 45%, rgba(8, 10, 22, 0.55) 0%, rgba(4, 4, 10, 0.88) 100%);
+      pointer-events: auto;
+      overflow-y: auto;
+      touch-action: pan-y;
+    }
+
+    .title-header {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .title-main {
+      font-size: clamp(24px, 4.2vw, 44px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin: 0;
+      color: #ffffff;
+      text-shadow: 0 4px 0 #000, 0 0 18px rgba(255, 230, 0, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .title-heart {
+      display: inline-block;
+      color: var(--accent-red);
+      text-shadow: 0 0 12px rgba(255, 48, 64, 0.85);
+      animation: pulse-heart 1.2s ease-in-out infinite;
+    }
+    @keyframes pulse-heart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+    .title-sub {
+      font-size: clamp(11px, 1.4vw, 14px);
+      color: #c8d2e8;
+      margin-top: 4px;
+      letter-spacing: 0.08em;
+    }
+
+    .setup-grid {
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+      margin: auto 0;
+    }
+    @media (max-width: 600px) {
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .roster-panel {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .panel-title {
+      font-size: 14px;
+      color: var(--accent-yellow);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+      padding-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .char-cards {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 640px) {
+      .char-cards {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .char-card {
+      background: #0a0a14;
+      border: 2px solid #78829a;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: border-color 0.1s, transform 0.1s, background 0.1s;
+    }
+    .char-card:hover {
+      border-color: #ffffff;
+      transform: translateY(-2px);
+    }
+    .char-card.selected {
+      border-color: var(--accent-yellow);
+      background: #1a1708;
+      box-shadow: 0 0 12px rgba(255, 230, 0, 0.35);
+    }
+    .char-card img {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+    .char-card-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .char-card-role {
+      font-size: 10px;
+      color: #a8b4cc;
+    }
+
+    .char-detail {
+      background: #040409;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    .char-detail-portrait {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      background: radial-gradient(circle, rgba(255,255,255,0.12), transparent 70%);
+    }
+    .char-detail-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .char-detail-name {
+      font-size: 18px;
+      color: var(--accent-yellow);
+      font-weight: 700;
+    }
+    .char-detail-hp {
+      font-size: 12px;
+      color: var(--accent-green);
+    }
+    .char-detail-skills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 10px;
+      font-size: 11px;
+      line-height: 1.4;
+      color: #e4eaf6;
+    }
+    .skill-tag {
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    .match-panel {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: space-between;
+    }
+    .option-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .option-label {
+      font-size: 12px;
+      color: #c0cae0;
+    }
+    .option-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .option-row .pixel-btn {
+      flex: 1;
+      min-width: 110px;
+      font-size: 13px;
+      padding: 8px 10px;
+    }
+    .map-desc {
+      font-size: 11px;
+      color: #b4c2dc;
+      background: #04040a;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 8px;
+      line-height: 1.45;
+    }
+    .room-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .room-input {
+      font-family: var(--font-pixel);
+      background: #000;
+      color: #fff;
+      border: 2px solid #8892a8;
+      padding: 6px 8px;
+      font-size: 12px;
+      width: 110px;
+      text-transform: uppercase;
+      pointer-events: auto;
+    }
+    .room-status {
+      font-size: 11px;
+      color: #9aa8c4;
+    }
+
+    .title-footer {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .controls-hint {
+      font-size: 11px;
+      color: #b4c0d8;
+      background: rgba(0, 0, 0, 0.72);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 10px;
+      line-height: 1.5;
+    }
+
+    /* Gameplay HUD */
+    #hud {
+      position: fixed;
+      inset: 0;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .hud-top {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: start;
+      gap: 10px;
+    }
+
+    .hud-top-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-start;
+    }
+    .hud-pill {
+      background: rgba(5, 6, 12, 0.88);
+      border: 2px solid #ffffff;
+      padding: 5px 10px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    .hud-top-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .timer-box {
+      background: rgba(5, 6, 12, 0.92);
+      border: 3px solid #ffffff;
+      padding: 4px 16px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+    .timer-box.judgement {
+      border-color: var(--accent-yellow);
+      color: var(--accent-yellow);
+      animation: pulse-heart 0.8s ease-in-out infinite;
+    }
+
+    .soul-mode-banner {
+      background: rgba(6, 6, 14, 0.94);
+      border: 2px solid #ffffff;
+      padding: 5px 12px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 440px;
+    }
+    .soul-icon-dot {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      clip-path: path('M7 13 C7 13 1 8.5 1 4.2 C1 2 2.7 0.5 4.6 0.5 C5.8 0.5 6.6 1.2 7 2.1 C7.4 1.2 8.2 0.5 9.4 0.5 C11.3 0.5 13 2 13 4.2 C13 8.5 7 13 7 13 Z');
+      flex-shrink: 0;
+    }
+
+    .hud-top-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .hud-btn-row {
+      display: flex;
+      gap: 6px;
+      pointer-events: auto;
+    }
+    .kill-log {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      max-width: 300px;
+    }
+    .kill-entry {
+      background: rgba(5, 6, 12, 0.82);
+      border-right: 3px solid var(--accent-yellow);
+      padding: 3px 8px;
+      font-size: 11px;
+      color: #f0f4ff;
+      white-space: nowrap;
+    }
+    .kill-entry.mercy {
+      border-right-color: var(--accent-green);
+      color: var(--accent-green);
+    }
+
+    .event-banner {
+      align-self: center;
+      background: rgba(12, 8, 0, 0.92);
+      border: 3px solid var(--accent-yellow);
+      color: var(--accent-yellow);
+      padding: 6px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-shadow: 0 2px 4px #000;
+    }
+
+    .hud-bottom {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .status-dock {
+      background: rgba(5, 6, 12, 0.92);
+      border: 3px solid #ffffff;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
+    }
+    .bars-col {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 190px;
+    }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+    }
+    .bar-label {
+      width: 38px;
+      color: #d0daf0;
+      font-weight: 700;
+    }
+    .bar-track {
+      flex: 1;
+      height: 12px;
+      background: #181a24;
+      border: 2px solid #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 100%;
+      transition: width 0.08s linear;
+    }
+    .bar-fill.hp { background: #2cff60; }
+    .bar-fill.hp.low { background: #ff3040; }
+    .bar-fill.resolve { background: #ffe600; }
+    .bar-fill.stamina { background: #38e8ff; }
+    .bar-val {
+      min-width: 62px;
+      text-align: right;
+      font-size: 11px;
+    }
+
+    .ammo-row {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .ammo-slot {
+      flex: 1;
+      height: 8px;
+      background: #1a1d28;
+      border: 1px solid #9aa4bc;
+      overflow: hidden;
+    }
+    .ammo-fill {
+      height: 100%;
+      background: #ff9422;
+      width: 100%;
+    }
+
+    .ability-bar {
+      display: flex;
+      gap: 6px;
+    }
+    .ability-slot {
+      width: 60px;
+      height: 58px;
+      background: #080912;
+      border: 2px solid #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 10px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .ability-slot.ready {
+      border-color: var(--accent-yellow);
+      box-shadow: 0 0 10px rgba(255, 230, 0, 0.4);
+    }
+    .ability-slot.mercy-ready {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 12px rgba(44, 255, 96, 0.7);
+      animation: pulse-heart 0.7s infinite;
+    }
+    .ability-key {
+      font-size: 10px;
+      color: var(--accent-yellow);
+      font-weight: 700;
+      line-height: 1;
+    }
+    .ability-name {
+      font-size: 10px;
+      color: #ffffff;
+      line-height: 1;
+    }
+    .ability-cd {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      line-height: 1;
+    }
+
+    /* Bullet-Hell Dodge Minigame Overlay */
+    #bullet-hell-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 25;
+      background: rgba(0, 0, 0, 0.38);
+    }
+    .bh-frame {
+      background: #000000;
+      border: 5px solid #ffffff;
+      box-shadow: 0 0 0 4px #000000, 0 0 32px rgba(255, 255, 255, 0.35);
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .bh-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding: 2px 6px;
+      color: var(--accent-yellow);
+    }
+    #bh-canvas {
+      display: block;
+      background: #000000;
+      border: 3px solid #ffffff;
+      image-rendering: pixelated;
+    }
+    .bh-hint {
+      font-size: 12px;
+      color: #ffffff;
+      text-align: center;
+      padding: 2px 8px;
+    }
+
+    /* Touch Controls (iPad / Smartphone) */
+    #touch-controls {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .joy-zone {
+      position: absolute;
+      bottom: 22px;
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      background: rgba(10, 12, 22, 0.45);
+      border: 3px solid rgba(255, 255, 255, 0.55);
+      pointer-events: auto;
+      touch-action: none;
+    }
+    #joy-left { left: 22px; }
+    #joy-right { right: 22px; border-color: rgba(255, 80, 90, 0.75); }
+    .joy-knob {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 54px;
+      height: 54px;
+      margin-left: -27px;
+      margin-top: -27px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.82);
+      border: 3px solid #000;
+      pointer-events: none;
+    }
+    #joy-right .joy-knob {
+      background: rgba(255, 70, 80, 0.88);
+    }
+
+    .touch-btn {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(8, 10, 18, 0.85);
+      border: 3px solid #ffffff;
+      color: #ffffff;
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: auto;
+      touch-action: none;
+    }
+    .touch-btn:active { transform: scale(0.92); background: #262a3e; }
+    #tbtn-special { right: 174px; bottom: 26px; border-color: var(--accent-cyan); }
+    #tbtn-ult { right: 168px; bottom: 98px; border-color: var(--accent-yellow); color: var(--accent-yellow); }
+    #tbtn-dodge { right: 98px; bottom: 168px; border-color: #ffffff; }
+    #tbtn-act { left: 174px; bottom: 26px; border-color: var(--accent-orange); color: var(--accent-orange); }
+    #tbtn-mercy { left: 174px; bottom: 98px; border-color: var(--accent-green); color: var(--accent-green); }
+
+    /* Results & Pause Modal */
+    #modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 30;
+      pointer-events: auto;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 580px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: center;
+    }
+    .route-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 3px solid var(--accent-yellow);
+      color: var(--accent-yellow);
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 auto;
+    }
+    .route-badge.pacifist { border-color: var(--accent-green); color: var(--accent-green); }
+    .route-badge.conquest { border-color: var(--accent-red); color: var(--accent-red); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      text-align: left;
+      background: #04040a;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      padding: 12px;
+      font-size: 13px;
+    }
+    .stat-val {
+      color: var(--accent-yellow);
+      font-weight: 700;
+      float: right;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Compact mobile HUD tweaks */
+    @media (max-width: 780px) {
+      .status-dock {
+        padding: 6px 10px;
+        gap: 8px;
+      }
+      .bars-col { min-width: 140px; }
+      .ability-bar { display: none; }
+    }
+    @media (max-height: 520px) {
+      #title-screen { padding: 6px 10px; justify-content: flex-start; gap: 4px; }
+      .title-header { margin-bottom: 2px; }
+      .title-main { font-size: 19px; }
+      .title-sub { display: none; }
+      .setup-grid { gap: 8px; }
+      .roster-panel, .match-panel { padding: 6px 8px; gap: 5px; }
+      .panel-title { font-size: 11px; padding-bottom: 3px; }
+      .char-card { padding: 4px 2px; gap: 2px; }
+      .char-card img { width: 32px; height: 32px; }
+      .char-card-name { font-size: 10px; }
+      .char-card-role { display: none; }
+      .char-detail { padding: 5px 8px; grid-template-columns: 44px 1fr; gap: 6px; }
+      .char-detail-portrait { width: 40px; height: 40px; }
+      .char-detail-name { font-size: 13px; }
+      .char-detail-skills { font-size: 9px; gap: 2px 6px; line-height: 1.25; }
+      .option-label { font-size: 10px; }
+      .option-row .pixel-btn { padding: 4px 6px; font-size: 10px; min-width: 56px; }
+      .map-desc { display: none; }
+      .room-input { padding: 3px 6px; font-size: 10px; width: 84px; }
+      .room-status { display: block; font-size: 10px; }
+      .pixel-btn.primary { padding: 6px 12px; font-size: 13px; }
+      .title-footer { display: none; }
+      .ability-bar { display: none; }
+      .status-dock { padding: 4px 8px; gap: 6px; }
+      .bars-col { min-width: 130px; gap: 3px; }
+      .bar-row { font-size: 10px; }
+      .bar-val { min-width: 48px; font-size: 10px; }
+      .joy-zone { width: 104px; height: 104px; bottom: 12px; }
+      #joy-left { left: 12px; }
+      #joy-right { right: 12px; }
+      .touch-btn { width: 46px; height: 46px; font-size: 10px; }
+      #tbtn-special { right: 126px; bottom: 14px; }
+      #tbtn-ult { right: 122px; bottom: 68px; }
+      #tbtn-dodge { right: 68px; bottom: 124px; }
+      #tbtn-act { left: 126px; bottom: 14px; }
+      #tbtn-mercy { left: 126px; bottom: 68px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <div id="ui-root">
+    <!-- Title & Character Select Screen -->
+    <div id="title-screen">
+      <div class="title-header">
+        <h1 class="title-main"><span class="title-heart">♥</span> UNDERTALE: SOUL BRAWL <span class="title-heart">♥</span></h1>
+        <div class="title-sub">UNOFFICIAL FAN GAME — 3D弾幕アリーナ対戦</div>
+      </div>
+
+      <div class="setup-grid">
+        <div class="pixel-box roster-panel">
+          <div class="panel-title">
+            <span>ファイター選択 (11体)</span>
+            <span style="font-size:11px;color:#9fb0d0;">クリックで切替</span>
+          </div>
+          <div class="char-cards" id="char-cards"></div>
+          <div class="char-detail" id="char-detail"></div>
+        </div>
+
+        <div class="pixel-box match-panel">
+          <div class="panel-title">
+            <span>バトル設定</span>
+            <span style="font-size:11px;color:#9fb0d0;">最大10人 / 5分</span>
+          </div>
+
+          <div class="option-group">
+            <div class="option-label">ステージ選択</div>
+            <div class="option-row" id="map-buttons"></div>
+            <div class="map-desc" id="map-desc"></div>
+          </div>
+
+          <div class="option-group">
+            <div class="option-label">対戦人数 / ルーム上限</div>
+            <div class="option-row" id="count-buttons">
+              <button class="pixel-btn small" data-count="2">2人対戦</button>
+              <button class="pixel-btn small" data-count="4">4人対戦</button>
+              <button class="pixel-btn small" data-count="6">6人対戦</button>
+              <button class="pixel-btn small selected" data-count="10">10人対戦</button>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <div class="option-label">オンライン対戦（最低2人）</div>
+            <div class="option-row" style="margin-bottom:6px">
+              <button id="cpu-on" class="pixel-btn small selected" aria-pressed="true">CPU補充あり</button>
+              <button id="cpu-off" class="pixel-btn small" aria-pressed="false">CPU補充なし</button>
+            </div>
+            <div id="cpu-help" class="map-desc">オンライン：空き枠をCPUで補充。ソロは常にCPU対戦。</div>
+            <div class="room-row">
+              <input id="room-code-input" class="room-input" type="text" maxlength="6" placeholder="ROOM">
+              <button id="btn-create-room" class="pixel-btn small">ルーム作成</button>
+              <button id="btn-join-room" class="pixel-btn small">参加</button>
+            </div>
+            <button id="btn-leave-room" class="pixel-btn small" hidden>退出</button>
+            <div id="room-status" class="room-status">ルーム作成 → コードを共有 → 2人以上で開始</div>
+          </div>
+
+          <div style="display:flex;justify-content:center;padding-top:4px;">
+            <button id="btn-start" aria-label="Start Battle" class="pixel-btn primary" style="width:100%;">♥ START / バトル開始 ♥</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="title-footer">
+        <div class="controls-hint">
+          <b>PC:</b> WASD移動 / マウス照準 / 左クリック通常 / 右クリック特殊 / Q必殺技 / E:ACT / F:MERCY / Space回避
+          &nbsp;|&nbsp;
+          <b>タッチ:</b> 左右スティック＋専用ボタン
+        </div>
+        <div style="display:flex;gap:8px;pointer-events:auto;">
+          <button id="btn-quality-title" class="pixel-btn small">画質: 高</button>
+          <button id="btn-mute-title" class="pixel-btn small">音: ON</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gameplay HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-top-left">
+          <div class="hud-pill">
+            <span>残り <b id="hud-alive" style="color:#ffe600;">10</b> 人</span>
+            <span>撃破 <b id="hud-ko" style="color:#ff5060;">0</b></span>
+            <span>MERCY <b id="hud-mercy" style="color:#2cff60;">0</b></span>
+          </div>
+          <div id="hud-gimmick-hint" class="hud-pill hidden" style="font-size:11px;border-color:#38e8ff;color:#38e8ff;"></div>
+        </div>
+
+        <div class="hud-top-center">
+          <div id="hud-timer" class="timer-box">05:00</div>
+          <div id="soul-mode-banner" class="soul-mode-banner">
+            <span id="soul-dot" class="soul-icon-dot" style="background:#ff3040;"></span>
+            <span id="soul-mode-text">赤ソウル：通常移動</span>
+          </div>
+          <div id="event-banner" class="event-banner hidden">★ 審判イベント発動 ★</div>
+        </div>
+
+        <div class="hud-top-right">
+          <div class="hud-btn-row">
+            <button id="btn-touch-toggle" class="pixel-btn small">タッチUI</button>
+            <button id="btn-quality-hud" class="pixel-btn small">高</button>
+            <button id="btn-mute-hud" class="pixel-btn small">♪</button>
+            <button id="btn-pause" class="pixel-btn small">一時停止</button>
+          </div>
+          <div id="kill-log" class="kill-log"></div>
+        </div>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="status-dock">
+          <div class="bars-col">
+            <div class="bar-row">
+              <span class="bar-label">HP</span>
+              <div class="bar-track"><div id="bar-hp" class="bar-fill hp"></div></div>
+              <span id="val-hp" class="bar-val">1000/1000</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">戦意</span>
+              <div class="bar-track"><div id="bar-resolve" class="bar-fill resolve"></div></div>
+              <span id="val-resolve" class="bar-val">100%</span>
+            </div>
+            <div class="bar-row">
+              <span id="label-passive" class="bar-label">回避</span>
+              <div class="bar-track"><div id="bar-stamina" class="bar-fill stamina"></div></div>
+              <span id="val-stamina" class="bar-val">100%</span>
+            </div>
+            <div class="ammo-row" id="ammo-slots">
+              <div class="ammo-slot"><div class="ammo-fill"></div></div>
+              <div class="ammo-slot"><div class="ammo-fill"></div></div>
+              <div class="ammo-slot"><div class="ammo-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="ability-bar">
+            <div id="slot-special" class="ability-slot">
+              <span class="ability-key">右ｸﾘｯｸ</span>
+              <span class="ability-name">特殊</span>
+              <div id="cd-special" class="ability-cd hidden"></div>
+            </div>
+            <div id="slot-ult" class="ability-slot">
+              <span class="ability-key">Q</span>
+              <span class="ability-name">必殺技</span>
+              <div id="cd-ult" class="ability-cd">0%</div>
+            </div>
+            <div id="slot-act" class="ability-slot">
+              <span class="ability-key">E</span>
+              <span class="ability-name">ACT</span>
+              <div id="cd-act" class="ability-cd hidden"></div>
+            </div>
+            <div id="slot-mercy" class="ability-slot">
+              <span class="ability-key">F</span>
+              <span class="ability-name">MERCY</span>
+              <div id="cd-mercy" class="ability-cd hidden"></div>
+            </div>
+            <div id="slot-dodge" class="ability-slot">
+              <span class="ability-key">SPACE</span>
+              <span class="ability-name">回避</span>
+              <div id="cd-dodge" class="ability-cd hidden"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bullet-Hell Dodge Minigame Overlay -->
+    <div id="bullet-hell-overlay" class="hidden">
+      <div class="bh-frame">
+        <div class="bh-header">
+          <span id="bh-title">弾幕回避フェーズ！</span>
+          <span id="bh-timer">4.0s</span>
+        </div>
+        <canvas id="bh-canvas" width="280" height="220"></canvas>
+        <div id="bh-hint" class="bh-hint">WASD / スティックで弾幕を避けろ！</div>
+      </div>
+    </div>
+
+    <!-- Touch Controls -->
+    <div id="touch-controls" class="hidden">
+      <div id="joy-left" class="joy-zone"><div class="joy-knob" id="knob-left"></div></div>
+      <div id="joy-right" class="joy-zone"><div class="joy-knob" id="knob-right"></div></div>
+      <button id="tbtn-special" class="touch-btn">特殊</button>
+      <button id="tbtn-ult" class="touch-btn">必殺</button>
+      <button id="tbtn-dodge" class="touch-btn">回避</button>
+      <button id="tbtn-act" class="touch-btn">ACT</button>
+      <button id="tbtn-mercy" class="touch-btn">MERCY</button>
+    </div>
+
+    <!-- Pause / Results Modal -->
+    <div id="modal-overlay" class="hidden">
+      <div class="pixel-box modal-card" id="modal-card"></div>
+    </div>
+  </div>
+
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>

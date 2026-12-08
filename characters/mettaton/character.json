@@ -1,0 +1,76 @@
+{
+  "id": "mettaton",
+  "name": "メタトン EX",
+  "role": "射撃・ショー型",
+  "hp": 4600,
+  "speed": 8.5,
+  "radius": 0.72,
+  "accentColor": "#ff62b6",
+  "maxAmmo": 4,
+  "reloadTime": 1.0,
+  "basicCooldown": 0.28,
+  "dodgeCooldown": 2.4,
+  "sprite": {
+    "path": "characters/mettaton/sprite.png",
+    "fallbackColor": "#ff62b6",
+    "walkFrames": [
+      "characters/mettaton/walk1.png",
+      "characters/mettaton/walk2.png"
+    ],
+    "attackFrame": "characters/mettaton/attack.png"
+  },
+  "basicAttack": {
+    "name": "ショット",
+    "desc": "ピンクのエネルギー弾",
+    "kind": "yellowShot",
+    "count": 3,
+    "spreadAngle": 0.09,
+    "speed": 27,
+    "damage": 245,
+    "ttl": 0.68,
+    "color": "#ff62b6",
+    "pierce": false,
+    "decayOnHit": false,
+    "sfx": "yellowShot"
+  },
+  "special": {
+    "name": "スポットライト",
+    "desc": "照準の先に拘束光を放つ",
+    "type": "snare",
+    "cooldown": 6,
+    "damage": 380,
+    "snareDuration": 1.3,
+    "soulApply": "yellow",
+    "color": "#ff62b6",
+    "sfx": "seed"
+  },
+  "ultimate": {
+    "name": "フィナーレ",
+    "desc": "扇状レーザーショー",
+    "pattern": "fan",
+    "kind": "laser",
+    "count": 4,
+    "spreadAngle": 0.15,
+    "speed": 30,
+    "damage": 430,
+    "ttl": 0.56,
+    "color": "#ff62b6",
+    "pierce": false,
+    "soulApply": "yellow",
+    "triggersBulletHell": true,
+    "sfx": "ult",
+    "decayOnHit": false
+  },
+  "passive": {
+    "name": "ショータイム",
+    "desc": "低HP時に攻撃速度上昇",
+    "type": "low_hp_haste",
+    "value": 0.5
+  },
+  "act": {
+    "name": "ポーズ",
+    "desc": "観客を魅了する",
+    "cooldown": 3.8,
+    "resolveDamage": 34
+  }
+}

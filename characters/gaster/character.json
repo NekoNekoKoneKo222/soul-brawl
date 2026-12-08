@@ -1,0 +1,74 @@
+{
+  "id": "gaster",
+  "name": "ガスター",
+  "role": "空間・妨害型",
+  "hp": 3900,
+  "speed": 8.5,
+  "radius": 0.72,
+  "accentColor": "#a9a8cf",
+  "maxAmmo": 3,
+  "reloadTime": 1.05,
+  "basicCooldown": 0.34,
+  "dodgeCooldown": 2.2,
+  "sprite": {
+    "path": "characters/gaster/sprite.png",
+    "fallbackColor": "#a9a8cf",
+    "walkFrames": [
+      "characters/gaster/walk1.png",
+      "characters/gaster/walk2.png"
+    ],
+    "attackFrame": "characters/gaster/attack.png"
+  },
+  "basicAttack": {
+    "name": "虚空の手",
+    "desc": "紫色のエネルギー弾",
+    "kind": "petal",
+    "count": 3,
+    "spreadAngle": 0.18,
+    "speed": 22,
+    "damage": 240,
+    "ttl": 0.8,
+    "color": "#aaa0dc",
+    "pierce": false,
+    "decayOnHit": false,
+    "sfx": "petal"
+  },
+  "special": {
+    "name": "空間転移",
+    "desc": "前方へ瞬間移動",
+    "type": "teleport",
+    "cooldown": 5,
+    "distance": 7,
+    "color": "#aaa0dc",
+    "sfx": "warp"
+  },
+  "ultimate": {
+    "name": "VOID",
+    "desc": "紫ソウルを誘発する光線",
+    "pattern": "fan",
+    "kind": "laser",
+    "count": 3,
+    "spreadAngle": 0.15,
+    "speed": 29,
+    "damage": 430,
+    "ttl": 0.65,
+    "color": "#b2a0ff",
+    "pierce": false,
+    "soulApply": "purple",
+    "triggersBulletHell": true,
+    "decayOnHit": false,
+    "sfx": "ult"
+  },
+  "passive": {
+    "name": "虚空",
+    "desc": "回避時に短時間無敵で移動",
+    "type": "burrow_dodge",
+    "value": 0.65
+  },
+  "act": {
+    "name": "謎の言葉",
+    "desc": "戦意を下げる",
+    "cooldown": 4,
+    "resolveDamage": 32
+  }
+}

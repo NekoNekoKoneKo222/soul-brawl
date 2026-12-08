@@ -1,0 +1,75 @@
+{
+  "id": "flowey",
+  "name": "フラウィ",
+  "role": "トラップ型",
+  "hp": 3200,
+  "speed": 8.9,
+  "radius": 0.72,
+  "accentColor": "#ffe600",
+  "maxAmmo": 4,
+  "reloadTime": 1.0,
+  "basicCooldown": 0.28,
+  "dodgeCooldown": 2.4,
+  "sprite": {
+    "path": "characters/flowey/sprite.png",
+    "fallbackColor": "#ffe600",
+    "walkFrames": [
+      "characters/flowey/walk1.png",
+      "characters/flowey/walk2.png"
+    ],
+    "attackFrame": "characters/flowey/attack.png"
+  },
+  "basicAttack": {
+    "name": "友情の粒",
+    "desc": "友情の粒を2発発射",
+    "kind": "seed",
+    "count": 2,
+    "spreadAngle": 0.1,
+    "speed": 24,
+    "damage": 200,
+    "ttl": 0.7,
+    "color": "#ffe600",
+    "pierce": false,
+    "decayOnHit": false,
+    "sfx": "seed"
+  },
+  "special": {
+    "name": "ヴァインスネア",
+    "desc": "地面からツタを出し敵を拘束＋紫ソウル付与",
+    "type": "snare",
+    "cooldown": 6.0,
+    "damage": 420,
+    "snareDuration": 2.0,
+    "soulApply": "purple",
+    "color": "#44dd55",
+    "sfx": "seed"
+  },
+  "ultimate": {
+    "name": "ペタルサークル",
+    "desc": "円形弾幕で包囲し黄ソウル弾幕を誘発",
+    "pattern": "ring",
+    "kind": "petal",
+    "count": 14,
+    "spreadAngle": 0,
+    "speed": 15,
+    "damage": 360,
+    "ttl": 0.85,
+    "color": "#ffe600",
+    "pierce": false,
+    "soulApply": "yellow",
+    "triggersBulletHell": true,
+    "sfx": "ult"
+  },
+  "passive": {
+    "name": "地中ダイブ",
+    "desc": "回避時に地中へ潜り無敵状態で高速移動",
+    "type": "burrow_dodge",
+    "value": 0.85
+  },
+  "act": {
+    "name": "だます",
+    "desc": "油断させる言葉で相手の戦意を削ぐ",
+    "cooldown": 4.0,
+    "resolveDamage": 32
+  }
+}

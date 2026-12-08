@@ -1,0 +1,74 @@
+{
+  "id": "sans",
+  "name": "サンズ",
+  "role": "回避・遠距離型",
+  "hp": 1000,
+  "speed": 9.2,
+  "radius": 0.72,
+  "accentColor": "#38e8ff",
+  "maxAmmo": 3,
+  "reloadTime": 1.05,
+  "basicCooldown": 0.34,
+  "dodgeCooldown": 2.2,
+  "sprite": {
+    "path": "characters/sans/sprite.png",
+    "fallbackColor": "#38e8ff",
+    "walkFrames": [
+      "characters/sans/walk1.png",
+      "characters/sans/walk2.png"
+    ],
+    "attackFrame": "characters/sans/attack.png"
+  },
+  "basicAttack": {
+    "name": "ボーンバラージ",
+    "desc": "3本の骨弾を扇状に発射しKRを付与",
+    "kind": "bone",
+    "count": 3,
+    "spreadAngle": 0.18,
+    "speed": 23,
+    "damage": 220,
+    "ttl": 0.72,
+    "color": "#ffffff",
+    "pierce": false,
+    "decayOnHit": true,
+    "sfx": "bone"
+  },
+  "special": {
+    "name": "ショートワープ",
+    "desc": "照準方向へ瞬時に短距離テレポート",
+    "type": "teleport",
+    "cooldown": 4.5,
+    "distance": 6.8,
+    "color": "#38e8ff",
+    "sfx": "warp"
+  },
+  "ultimate": {
+    "name": "ガスターブラスター",
+    "desc": "2連レーザー＋水色ソウル弾幕",
+    "pattern": "fan",
+    "kind": "laser",
+    "count": 2,
+    "spreadAngle": 0.14,
+    "speed": 34,
+    "damage": 480,
+    "ttl": 0.55,
+    "color": "#38e8ff",
+    "pierce": true,
+    "soulApply": "cyan",
+    "triggersBulletHell": true,
+    "decayOnHit": true,
+    "sfx": "ult"
+  },
+  "passive": {
+    "name": "回避＆KR",
+    "desc": "スタミナ消費で自動回避・継続ダメージ付与",
+    "type": "stamina_dodge",
+    "value": 32
+  },
+  "act": {
+    "name": "ジョーク",
+    "desc": "軽妙なジョークで相手の戦意を削る",
+    "cooldown": 4.0,
+    "resolveDamage": 32
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "chara",
+  "name": "キャラ",
+  "role": "近距離ラッシュ型",
+  "hp": 4600,
+  "speed": 9.0,
+  "radius": 0.82,
+  "accentColor": "#ef4444",
+  "maxAmmo": 3,
+  "reloadTime": 1.15,
+  "basicCooldown": 0.36,
+  "dodgeCooldown": 2.6,
+  "sprite": {
+    "path": "characters/chara/sprite.png",
+    "fallbackColor": "#ef4444",
+    "walkFrames": [
+      "characters/chara/walk1.png",
+      "characters/chara/walk2.png"
+    ],
+    "attackFrame": "characters/chara/attack.png"
+  },
+  "basicAttack": {
+    "name": "ナイフ斬撃",
+    "desc": "短い射程の3連撃",
+    "kind": "spear",
+    "count": 3,
+    "spreadAngle": 0.13,
+    "speed": 22,
+    "damage": 260,
+    "ttl": 0.32,
+    "color": "#ff4355",
+    "pierce": false,
+    "decayOnHit": false,
+    "sfx": "spear"
+  },
+  "special": {
+    "name": "赤い突進",
+    "desc": "高速で前方に斬撃を飛ばす",
+    "type": "dash",
+    "cooldown": 5,
+    "distance": 29,
+    "damage": 650,
+    "color": "#ff3040",
+    "sfx": "dodge"
+  },
+  "ultimate": {
+    "name": "赤い斬撃",
+    "desc": "赤い斬撃の扇状弾幕",
+    "pattern": "fan",
+    "kind": "spear",
+    "count": 7,
+    "spreadAngle": 0.15,
+    "speed": 25,
+    "damage": 390,
+    "ttl": 0.55,
+    "color": "#ff3040",
+    "pierce": false,
+    "soulApply": "red",
+    "triggersBulletHell": true,
+    "sfx": "ult",
+    "decayOnHit": false
+  },
+  "passive": {
+    "name": "最後の一撃",
+    "desc": "低HP時に攻撃速度上昇",
+    "type": "low_hp_haste",
+    "value": 0.7
+  },
+  "act": {
+    "name": "にらむ",
+    "desc": "相手の戦意を削る",
+    "cooldown": 4.3,
+    "resolveDamage": 30
+  }
+}

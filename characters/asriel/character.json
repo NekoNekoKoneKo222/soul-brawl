@@ -1,0 +1,76 @@
+{
+  "id": "asriel",
+  "name": "アズリエル",
+  "role": "広範囲魔法型",
+  "hp": 4900,
+  "speed": 8.4,
+  "radius": 0.72,
+  "accentColor": "#d687ff",
+  "maxAmmo": 4,
+  "reloadTime": 1.0,
+  "basicCooldown": 0.28,
+  "dodgeCooldown": 2.4,
+  "sprite": {
+    "path": "characters/asriel/sprite.png",
+    "fallbackColor": "#d687ff",
+    "walkFrames": [
+      "characters/asriel/walk1.png",
+      "characters/asriel/walk2.png"
+    ],
+    "attackFrame": "characters/asriel/attack.png"
+  },
+  "basicAttack": {
+    "name": "スターブレイジング",
+    "desc": "星型の魔法弾を広げる",
+    "kind": "petal",
+    "count": 4,
+    "spreadAngle": 0.23,
+    "speed": 21,
+    "damage": 195,
+    "ttl": 0.72,
+    "color": "#d687ff",
+    "pierce": false,
+    "decayOnHit": false,
+    "sfx": "petal"
+  },
+  "special": {
+    "name": "ハイパーゴナー",
+    "desc": "前方の敵を拘束する魔法",
+    "type": "snare",
+    "cooldown": 7,
+    "damage": 420,
+    "snareDuration": 1.6,
+    "soulApply": "purple",
+    "color": "#c991ff",
+    "sfx": "seed"
+  },
+  "ultimate": {
+    "name": "カオスバスター",
+    "desc": "星と光の扇形弾幕",
+    "pattern": "fan",
+    "kind": "laser",
+    "count": 3,
+    "spreadAngle": 0.15,
+    "speed": 27,
+    "damage": 460,
+    "ttl": 0.6,
+    "color": "#f5e3ff",
+    "pierce": false,
+    "soulApply": "yellow",
+    "triggersBulletHell": true,
+    "sfx": "ult",
+    "decayOnHit": false
+  },
+  "passive": {
+    "name": "希望",
+    "desc": "ACTの効果が25%上昇",
+    "type": "act_boost",
+    "value": 1.25
+  },
+  "act": {
+    "name": "夢を見る",
+    "desc": "戦意を下げる",
+    "cooldown": 4,
+    "resolveDamage": 34
+  }
+}

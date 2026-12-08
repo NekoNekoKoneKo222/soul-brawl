@@ -1,0 +1,73 @@
+{
+  "id": "toriel",
+  "name": "トリエル",
+  "role": "支援型",
+  "hp": 5200,
+  "speed": 8.1,
+  "radius": 0.82,
+  "accentColor": "#ff9422",
+  "maxAmmo": 3,
+  "reloadTime": 1.3,
+  "basicCooldown": 0.42,
+  "dodgeCooldown": 2.8,
+  "sprite": {
+    "path": "characters/toriel/sprite.png",
+    "fallbackColor": "#ff9422",
+    "walkFrames": [
+      "characters/toriel/walk1.png",
+      "characters/toriel/walk2.png"
+    ],
+    "attackFrame": "characters/toriel/attack.png"
+  },
+  "basicAttack": {
+    "name": "フレイムスプレッド",
+    "desc": "5発の炎弾を広い扇状に放つ",
+    "kind": "fire",
+    "count": 5,
+    "spreadAngle": 0.18,
+    "speed": 18,
+    "damage": 260,
+    "ttl": 0.75,
+    "color": "#ff8822",
+    "pierce": false,
+    "decayOnHit": false,
+    "sfx": "fire"
+  },
+  "special": {
+    "name": "ヒーリングオーラ",
+    "desc": "自身と周囲のHPを回復し戦意を落ち着かせる",
+    "type": "heal",
+    "cooldown": 7.0,
+    "healAmount": 950,
+    "color": "#2cff60",
+    "sfx": "heal"
+  },
+  "ultimate": {
+    "name": "フレイムバリア",
+    "desc": "巨大な炎結界を展開しオレンジ弾幕を誘発",
+    "pattern": "ring",
+    "kind": "fire",
+    "count": 12,
+    "spreadAngle": 0,
+    "speed": 14,
+    "damage": 380,
+    "ttl": 0.8,
+    "color": "#ff9422",
+    "pierce": true,
+    "soulApply": "orange",
+    "triggersBulletHell": true,
+    "sfx": "ult"
+  },
+  "passive": {
+    "name": "慈愛の炎",
+    "desc": "HP50%以下への回復量が+50%増加",
+    "type": "low_hp_heal",
+    "value": 1.5
+  },
+  "act": {
+    "name": "なだめる",
+    "desc": "優しい語りかけで敵の戦意を穏やかに下げる",
+    "cooldown": 3.8,
+    "resolveDamage": 34
+  }
+}

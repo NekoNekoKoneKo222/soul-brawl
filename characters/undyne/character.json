@@ -1,0 +1,74 @@
+{
+  "id": "undyne",
+  "name": "アンダイン",
+  "role": "近中距離攻撃型",
+  "hp": 6500,
+  "speed": 8.8,
+  "radius": 0.82,
+  "accentColor": "#28a8ff",
+  "maxAmmo": 3,
+  "reloadTime": 1.15,
+  "basicCooldown": 0.36,
+  "dodgeCooldown": 2.6,
+  "sprite": {
+    "path": "characters/undyne/sprite.png",
+    "fallbackColor": "#28a8ff",
+    "walkFrames": [
+      "characters/undyne/walk1.png",
+      "characters/undyne/walk2.png"
+    ],
+    "attackFrame": "characters/undyne/attack.png"
+  },
+  "basicAttack": {
+    "name": "アクアスピア",
+    "desc": "高威力の魔法の槍を鋭く投擲",
+    "kind": "spear",
+    "count": 1,
+    "spreadAngle": 0,
+    "speed": 25,
+    "damage": 620,
+    "ttl": 0.65,
+    "color": "#38e8ff",
+    "pierce": false,
+    "decayOnHit": false,
+    "sfx": "spear"
+  },
+  "special": {
+    "name": "スピアチャージ",
+    "desc": "槍を構えて高速突進し敵を吹き飛ばす",
+    "type": "dash",
+    "cooldown": 5.5,
+    "distance": 26,
+    "damage": 720,
+    "color": "#28a8ff",
+    "sfx": "dodge"
+  },
+  "ultimate": {
+    "name": "スピアレイン",
+    "desc": "周囲から槍を乱射し緑ソウル弾幕を誘発",
+    "pattern": "fan",
+    "kind": "spear",
+    "count": 5,
+    "spreadAngle": 0.22,
+    "speed": 24,
+    "damage": 520,
+    "ttl": 0.72,
+    "color": "#2cff60",
+    "pierce": false,
+    "soulApply": "green",
+    "triggersBulletHell": true,
+    "sfx": "ult"
+  },
+  "passive": {
+    "name": "不屈の闘志",
+    "desc": "残りHPが少ないほど攻撃・リロード速度上昇",
+    "type": "low_hp_haste",
+    "value": 0.6
+  },
+  "act": {
+    "name": "挑発",
+    "desc": "気迫あふれる挑発で相手の戦意を揺さぶる",
+    "cooldown": 4.2,
+    "resolveDamage": 32
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "papyrus",
+  "name": "パピルス",
+  "role": "拘束型",
+  "hp": 4800,
+  "speed": 8.4,
+  "radius": 0.8,
+  "accentColor": "#ff5244",
+  "maxAmmo": 3,
+  "reloadTime": 1.25,
+  "basicCooldown": 0.38,
+  "dodgeCooldown": 2.8,
+  "sprite": {
+    "path": "characters/papyrus/sprite.png",
+    "fallbackColor": "#ff5244",
+    "walkFrames": [
+      "characters/papyrus/walk1.png",
+      "characters/papyrus/walk2.png"
+    ],
+    "attackFrame": "characters/papyrus/attack.png"
+  },
+  "basicAttack": {
+    "name": "ボーンボレー",
+    "desc": "貫通力のある骨弾を高速連続発射",
+    "kind": "bone",
+    "count": 2,
+    "spreadAngle": 0.08,
+    "speed": 21,
+    "damage": 310,
+    "ttl": 0.76,
+    "color": "#ffe4e4",
+    "pierce": true,
+    "decayOnHit": false,
+    "sfx": "bone"
+  },
+  "special": {
+    "name": "ボーンウォール",
+    "desc": "弾と移動を遮る骨の壁を前方に生成",
+    "type": "wall",
+    "cooldown": 6.5,
+    "distance": 3.8,
+    "wallWidth": 5.2,
+    "wallDepth": 1.1,
+    "wallTtl": 5.5,
+    "color": "#ffffff",
+    "sfx": "bone"
+  },
+  "ultimate": {
+    "name": "ブルーグラビティ",
+    "desc": "周囲の敵を青ソウル化し重力弾幕を誘発",
+    "pattern": "ring",
+    "kind": "bone",
+    "count": 8,
+    "spreadAngle": 0,
+    "speed": 16,
+    "damage": 420,
+    "ttl": 0.65,
+    "color": "#3278ff",
+    "pierce": true,
+    "soulApply": "blue",
+    "triggersBulletHell": true,
+    "sfx": "ult"
+  },
+  "passive": {
+    "name": "熱血説得",
+    "desc": "ACTによる戦意減少効果が+40%上昇",
+    "type": "act_boost",
+    "value": 1.4
+  },
+  "act": {
+    "name": "説得",
+    "desc": "情熱的な説得で相手の戦意を大きく下げる",
+    "cooldown": 3.6,
+    "resolveDamage": 34
+  }
+}
